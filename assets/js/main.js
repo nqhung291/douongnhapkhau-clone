@@ -75,7 +75,9 @@ const NEWS_ICON =
 document.getElementById("cat-grid").append(
   ...CATEGORIES.map((c) =>
     el(`<a class="cat-card" href="#danh-muc">
-      <span class="cat-card__icon">${CAT_ICONS[c.icon]}</span>
+      ${c.img
+        ? `<img class="cat-card__img" src="${c.img}" alt="${c.name}" loading="lazy" />`
+        : `<span class="cat-card__icon">${CAT_ICONS[c.icon]}</span>`}
       <h4>${c.name}</h4>
       <p>${c.note}</p>
     </a>`)
@@ -86,10 +88,12 @@ document.getElementById("cat-grid").append(
 document.getElementById("promo-grid").append(
   ...PROMOS.map((p) =>
     el(`<a class="promo-card" href="#khuyen-mai">
-      <div class="promo-card__banner"
-           style="background:linear-gradient(120deg,hsl(${p.hue} 70% 34%),hsl(${p.hue} 80% 52%))">
-        ${PROMO_ICON}
-      </div>
+      ${p.img
+        ? `<img class="promo-card__img" src="${p.img}" alt="${p.title}" loading="lazy" />`
+        : `<div class="promo-card__banner"
+             style="background:linear-gradient(120deg,hsl(${p.hue} 70% 34%),hsl(${p.hue} 80% 52%))">
+             ${PROMO_ICON}
+           </div>`}
       <div class="promo-card__body"><h4>${p.title}</h4><p>${p.desc}</p></div>
     </a>`)
   )
@@ -99,7 +103,11 @@ document.getElementById("promo-grid").append(
 function productCard(p) {
   const priceCls = p.price == null ? "product__price product__price--contact" : "product__price";
   return el(`<article class="product">
-    <div class="product__img">${productArt(p.visual)}</div>
+    <div class="product__img">${
+      p.img
+        ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />`
+        : productArt(p.visual)
+    }</div>
     <span class="product__cat">${p.cat}</span>
     <h3 class="product__name">${p.name}</h3>
     <span class="${priceCls}">${fmtPrice(p.price)}</span>
@@ -125,10 +133,12 @@ document.querySelectorAll(".carousel").forEach((box) => {
 document.getElementById("news-grid").append(
   ...NEWS.map((n) =>
     el(`<a class="news-card" href="#tin-tuc">
-      <div class="news-card__banner"
-           style="background:linear-gradient(120deg,hsl(${n.hue} 60% 30%),hsl(${n.hue} 70% 48%))">
-        ${NEWS_ICON}
-      </div>
+      ${n.img
+        ? `<img class="news-card__img" src="${n.img}" alt="${n.title}" loading="lazy" />`
+        : `<div class="news-card__banner"
+             style="background:linear-gradient(120deg,hsl(${n.hue} 60% 30%),hsl(${n.hue} 70% 48%))">
+             ${NEWS_ICON}
+           </div>`}
       <div class="news-card__body">
         <time>${n.date}</time>
         <h3>${n.title}</h3>
