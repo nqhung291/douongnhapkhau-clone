@@ -14,13 +14,19 @@ python3 -m http.server 8000
 ## Structure
 
 ```
-index.html            homepage (all sections)
-assets/css/style.css  full stylesheet (brand: navy #020a3d, red #b41220)
-assets/js/data.js     catalog data: categories, products, promos, news, articles
-assets/js/main.js     rendering, carousels, hero slider, mobile nav
-assets/images/        real imagery mirrored from the live site (products/, sections/, logo)
-assets/favicon.svg    site icon
+index.html               homepage (all sections)
+product.html             product detail template, driven by ?p=<slug>
+assets/css/style.css     full stylesheet (brand: navy #020a3d, red #b41220)
+assets/js/data.js        catalog data: categories, products, promos, news, articles
+assets/js/shared.js      helpers shared by both pages: product card, carousel, slugs, nav
+assets/js/main.js        homepage rendering: sections, hero slider
+assets/js/product-page.js detail rendering: specs parsed from product names, related items
+assets/images/           real imagery mirrored from the live site (products/, sections/, logo)
+assets/favicon.svg       site icon
 ```
+
+Product URLs use the original site's slugs (taken from the image filenames), e.g.
+`product.html?p=bia-pauwel-kwak-330ml`.
 
 ## Notes
 

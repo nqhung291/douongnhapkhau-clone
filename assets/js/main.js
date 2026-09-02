@@ -1,61 +1,6 @@
-/* MEGA DUNK homepage – rendering & interactions (no dependencies). */
+/* Homepage rendering & interactions. Requires data.js + shared.js. */
 
-/* ---------- Helpers ---------- */
-const fmtPrice = (v) =>
-  v == null ? "Liên hệ" : v.toLocaleString("vi-VN") + " ₫";
-
-const el = (html) => {
-  const t = document.createElement("template");
-  t.innerHTML = html.trim();
-  return t.content.firstElementChild;
-};
-
-/* ---------- Placeholder artwork (SVG) ----------
-   Draws a stylised bottle / can / case / wine / gift box so the
-   catalog works without any binary image assets. Swap these for
-   real product photos by replacing .product__img contents. */
-function productArt({ kind, hue }) {
-  const c1 = `hsl(${hue} 70% 42%)`;
-  const c2 = `hsl(${hue} 75% 28%)`;
-  const bg = `hsl(${hue} 45% 94%)`;
-  const shapes = {
-    bottle: `
-      <rect x="44" y="8" width="12" height="16" rx="3" fill="${c2}"/>
-      <path d="M42 24 h16 l6 18 v50 a6 6 0 0 1 -6 6 H42 a6 6 0 0 1 -6-6 V42 z" fill="${c1}"/>
-      <rect x="38" y="52" width="24" height="22" rx="2" fill="#fff" opacity=".85"/>
-      <rect x="41" y="56" width="18" height="3" rx="1.5" fill="${c2}"/>
-      <rect x="41" y="62" width="18" height="3" rx="1.5" fill="${c2}" opacity=".6"/>`,
-    can: `
-      <rect x="34" y="20" width="32" height="60" rx="6" fill="${c1}"/>
-      <ellipse cx="50" cy="20" rx="16" ry="4" fill="${c2}"/>
-      <rect x="38" y="40" width="24" height="18" rx="2" fill="#fff" opacity=".85"/>`,
-    case: `
-      <rect x="20" y="34" width="60" height="44" rx="4" fill="${c1}"/>
-      <rect x="20" y="34" width="60" height="12" fill="${c2}"/>
-      <rect x="30" y="52" width="40" height="16" rx="2" fill="#fff" opacity=".85"/>
-      <g fill="${c2}">
-        <rect x="28" y="16" width="9" height="18" rx="2"/>
-        <rect x="41" y="12" width="9" height="22" rx="2"/>
-        <rect x="54" y="16" width="9" height="18" rx="2"/>
-      </g>`,
-    wine: `
-      <rect x="46" y="6" width="8" height="14" rx="2" fill="${c2}"/>
-      <path d="M45 20 h10 l4 16 v52 a5 5 0 0 1 -5 5 h-8 a5 5 0 0 1 -5-5 V36 z" fill="${c2}"/>
-      <rect x="40" y="48" width="20" height="26" rx="2" fill="#fff" opacity=".9"/>
-      <circle cx="50" cy="57" r="5" fill="${c1}"/>
-      <rect x="43" y="66" width="14" height="3" rx="1.5" fill="${c1}"/>`,
-    gift: `
-      <rect x="24" y="38" width="52" height="40" rx="4" fill="${c1}"/>
-      <rect x="24" y="30" width="52" height="12" rx="3" fill="${c2}"/>
-      <rect x="46" y="30" width="8" height="48" fill="#ffd76a"/>
-      <path d="M50 30 c-4 -10 -18 -10 -16 -2 s12 4 16 2 c4 -10 18 -10 16 -2 s-12 4 -16 2z" fill="#ffd76a"/>`,
-  };
-  return `<svg viewBox="0 0 100 100" role="img" aria-hidden="true">
-    <rect width="100" height="100" fill="${bg}"/>
-    ${shapes[kind] || shapes.bottle}
-  </svg>`;
-}
-
+/* ---------- Section icons ---------- */
 const CAT_ICONS = {
   beer: '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M5 4h11v3h2a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-2v3H5V4zm11 5v7h2a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1h-2zM8 8h2v9H8zm4 0h2v9h-2z"/></svg>',
   wine: '<svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M8 2h8l-1 8a4 4 0 0 1-3 3.87V19h3v2H9v-2h3v-5.13A4 4 0 0 1 9 10L8 2zm2.2 4h3.6l.25-2h-4.1l.25 2z"/></svg>',
@@ -100,33 +45,8 @@ document.getElementById("promo-grid").append(
 );
 
 /* ---------- Product carousels ---------- */
-function productCard(p) {
-  const priceCls = p.price == null ? "product__price product__price--contact" : "product__price";
-  return el(`<article class="product">
-    <div class="product__img">${
-      p.img
-        ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />`
-        : productArt(p.visual)
-    }</div>
-    <span class="product__cat">${p.cat}</span>
-    <h3 class="product__name">${p.name}</h3>
-    <span class="${priceCls}">${fmtPrice(p.price)}</span>
-    <a class="product__btn" href="#danh-muc">Chi tiết</a>
-  </article>`);
-}
-
-document.querySelectorAll(".carousel").forEach((box) => {
-  const items = PRODUCTS[box.dataset.products] || [];
-  const track = el('<div class="carousel__track"></div>');
-  track.append(...items.map(productCard));
-
-  const prev = el('<button class="carousel__btn carousel__btn--prev" aria-label="Trước">‹</button>');
-  const next = el('<button class="carousel__btn carousel__btn--next" aria-label="Sau">›</button>');
-  const page = (dir) => track.scrollBy({ left: dir * track.clientWidth, behavior: "smooth" });
-  prev.addEventListener("click", () => page(-1));
-  next.addEventListener("click", () => page(1));
-
-  box.append(prev, track, next);
+document.querySelectorAll(".carousel[data-products]").forEach((box) => {
+  buildCarousel(box, PRODUCTS[box.dataset.products] || []);
 });
 
 /* ---------- News ---------- */
@@ -156,12 +76,6 @@ document.getElementById("articles").append(
     </a>`)
   )
 );
-
-/* ---------- Footer tags & year ---------- */
-document.getElementById("footer-tags").append(
-  ...KEYWORDS.map((k) => el(`<a href="#danh-muc">${k}</a>`))
-);
-document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- Hero slider ---------- */
 (function initHero() {
@@ -193,22 +107,4 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
   go(0);
   restart();
-})();
-
-/* ---------- Mobile nav ---------- */
-(function initNav() {
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.getElementById("main-nav");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    toggle.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-  });
-  nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) {
-      nav.classList.remove("is-open");
-      toggle.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-    }
-  });
 })();
