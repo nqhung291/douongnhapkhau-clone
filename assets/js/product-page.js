@@ -37,7 +37,7 @@ function productDescription(p, specs) {
   const base = p.name.split(/[–-]\s*(?:chai|lon|thùng|hộp)/i)[0].trim();
   const get = (k) => (specs.find((s) => s[0] === k) || [])[1];
   const parts = [];
-  parts.push(`${base} là sản phẩm thuộc danh mục ${p.cat.toLowerCase()} do hệ thống MEGA DUNK phân phối.`);
+  parts.push(`${base} là sản phẩm thuộc danh mục ${p.cat.toLowerCase()} do GIÓNG Food & Beverage phân phối.`);
   if (get("Xuất xứ")) parts.push(`Sản phẩm được nhập khẩu chính hãng từ ${get("Xuất xứ")}.`);
   if (get("Nồng độ cồn") && get("Dung tích")) {
     parts.push(`Nồng độ cồn ${get("Nồng độ cồn")}, quy cách ${(get("Quy cách") || "").toLowerCase()} ${get("Dung tích")}.`);
@@ -67,7 +67,7 @@ function productDescription(p, specs) {
   }
 
   const { product: p, group } = hit;
-  document.title = `${p.name} – MEGA DUNK Đồ Uống Nhập Khẩu`;
+  document.title = `${p.name} – GIÓNG Food & Beverage`;
 
   const specs = productSpecs(p);
   const priceCls = p.price == null ? "detail__price detail__price--contact" : "detail__price";
@@ -91,8 +91,8 @@ function productDescription(p, specs) {
           Quý khách vui lòng gọi hotline hoặc đến trực tiếp cửa hàng.
         </div>
         <div class="detail__actions">
-          <a class="btn btn--red" href="tel:0936388831">☎ 0936 388 831</a>
-          <a class="btn btn--outline" href="tel:0379640680">☎ 0379 640 680</a>
+          <a class="btn btn--red" href="tel:0937094333">☎ 0937.094.333</a>
+          <a class="btn btn--outline" href="tel:0966462110">☎ 0966.462.110</a>
         </div>
         <p class="detail__desc">${productDescription(p, specs)}</p>
       </div>

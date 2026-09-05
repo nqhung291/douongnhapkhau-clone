@@ -1,24 +1,17 @@
 /**
- * Catalog data for the MEGA DUNK homepage.
+ * Catalog data for the GIÓNG Food & Beverage site: CATEGORIES, PRODUCTS, ARTICLES, KEYWORDS.
  * Prices in VND. price: null means "Liên hệ".
  * visual: hints for the generated placeholder artwork
  *   kind  - bottle | can | case | wine | gift
  *   hue   - base hue for the label/liquid colour
  */
 const CATEGORIES = [
+  { name: "Quà tặng Tết", icon: "gift", img: "assets/images/sections/cat-qua-tang-tet.jpg", note: "Hộp quà bia, rượu, tổng hợp" },
   { name: "Bia nhập khẩu", icon: "beer", img: "assets/images/sections/cat-bia-nhap-khau.jpg", note: "Bỉ, Đức, Hà Lan, Tiệp…" },
+  { name: "Rượu mạnh", icon: "spirit", img: "assets/images/sections/cat-ruou-manh.jpg", note: "Whisky, Cognac…" },
   { name: "Rượu vang", icon: "wine", img: "assets/images/sections/cat-ruou-vang.jpg", note: "Pháp, Ý, Chile, Mỹ, Úc…" },
-  { name: "Hộp quà tết 2026", icon: "gift", img: "assets/images/sections/cat-hop-qua-tet.jpg", note: "Quà biếu sang trọng" },
-  { name: "Rượu mạnh", icon: "spirit", img: "assets/images/sections/cat-ruou-manh.jpeg", note: "Whisky, Cognac…" },
-  { name: "Nước trái cây & đồ uống không cồn", icon: "juice", img: "assets/images/sections/cat-nuoc-trai-cay.jpg", note: "Trà, nước ép nhập khẩu" },
-  { name: "Phụ kiện", icon: "accessory", img: "assets/images/sections/cat-phu-kien.jpeg", note: "Ly, khui, quà tặng kèm" },
-];
-
-const PROMOS = [
-  { title: "LỄ HỘI BIA OKTOBERFEST 2024", desc: "Không khí lễ hội bia Đức giữa lòng Hà Nội cùng MEGA DUNK.", img: "assets/images/sections/promo-oktoberfest.jpg", hue: 32 },
-  { title: "NHÀ HÀNG MEGA DUNK BISTRO", desc: "Trải nghiệm ẩm thực Âu cùng hàng trăm loại bia và vang nhập khẩu.", img: "assets/images/sections/promo-bistro.jpg", hue: 210 },
-  { title: "KHUYẾN MẠI BIA NHẬP KHẨU", desc: "Ưu đãi hấp dẫn mỗi tuần cho các dòng bia Bỉ, Đức nhập khẩu.", img: "assets/images/sections/promo-khuyen-mai-bia.jpg", hue: 46 },
-  { title: "KHUYẾN MẠI RƯỢU VANG – RƯỢU MẠNH", desc: "Giá tốt cho vang Pháp, Ý, Chile và các dòng rượu mạnh.", img: "assets/images/sections/promo-khuyen-mai-vang.jpeg", hue: 345 },
+  { name: "Bia hoa quả", icon: "beer", img: "assets/images/sections/cat-bia-hoa-qua.jpg", note: "Bia vị trái cây nhập khẩu" },
+  { name: "Sản phẩm khác", icon: "juice", img: "assets/images/sections/cat-san-pham-khac.jpg", note: "Trà, nước ép, phụ kiện" },
 ];
 
 const PRODUCTS = {
@@ -89,26 +82,16 @@ const PRODUCTS = {
   ],
 };
 
-const NEWS = [
-  { title: "MEGA DUNK – Địa điểm tin cậy cho những người đam mê đồ uống nhập khẩu", date: "05/06/2024", img: "assets/images/sections/news-dia-diem-tin-cay.jpg", hue: 210 },
-  { title: "Lễ hội vang tươi Beaujolais Nouveau 2023", date: "18/11/2023", img: "assets/images/sections/news-beaujolais-2023.jpg", hue: 345 },
-  { title: "Tưng bừng khai trương MEGA DUNK 33 Nguyễn Chánh", date: "02/10/2023", img: "assets/images/sections/news-khai-truong-nguyen-chanh.jpg", hue: 32 },
-  { title: "MEGA DUNK phục vụ vang ngày Quốc khánh Mỹ", date: "05/07/2023", img: "assets/images/sections/news-quoc-khanh-my.jpg", hue: 220 },
-  { title: "MEGA DUNK cập nhật xu hướng rượu vang thế giới", date: "12/05/2023", img: "assets/images/sections/news-xu-huong-vang.jpg", hue: 290 },
-  { title: "MEGA DUNK tổ chức lễ hội bia Oktoberfest", date: "28/09/2022", img: "assets/images/sections/news-oktoberfest.jpg", hue: 44 },
-];
-
 const ARTICLES = [
   "Quy trình nấu bia",
   "Tìm hiểu sâu hơn về Malt bia",
   "Khám phá về men bia",
   "Những kiến thức về hoa bia",
-  "Top 10 loại bia liên doanh ngon nhất tại MEGA DUNK",
+  "Top 10 loại bia liên doanh ngon nhất tại GIÓNG",
   "Bia thủ công là gì – Những loại bia thủ công nhất định bạn phải thử ở Hà Nội",
-  "Top 10 loại bia nhập khẩu nhất định phải thử khi đến Nhà hàng MEGA DUNK Bistro",
   "Top 10 loại bia nhập khẩu cho tiệc mừng Giáng Sinh",
-  "Top 10 bia nhập khẩu dành cho phái nữ tại MEGA DUNK",
-  "Top 5 loại bia IPA nhập khẩu ngon nhất tại MEGA DUNK",
+  "Top 10 bia nhập khẩu dành cho phái nữ tại GIÓNG",
+  "Top 5 loại bia IPA nhập khẩu ngon nhất tại GIÓNG",
   "Top 10 loại bia Đức cho mùa lễ hội Oktoberfest Hà Nội",
   "Top 10 loại bia nhập khẩu làm quà tặng tết cuối năm",
 ];
