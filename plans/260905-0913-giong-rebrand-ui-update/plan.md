@@ -20,7 +20,7 @@ The site rebrands from MEGA DUNK to **GIÓNG Food & Beverage** and the homepage 
 
 | # | Request (docx) | Implementation |
 |---|----------------|----------------|
-| 1 | Thay logo MEGA DUNK bằng logo GIÓNG Food & Beverage – "Khởi đầu bằng tiếng GIÓNG – Kiến tạo niềm tin" – Since 2002 | New `assets/images/logo.jpg`; header text block: **GIÓNG Food & Beverage** / tagline / SINCE 2002. New favicon SVG (gold G on black). |
+| 1 | Thay logo MEGA DUNK bằng logo GIÓNG Food & Beverage – "Khởi đầu bằng tiếng GIÓNG – Kiến tạo niềm tin" – Since 2022 | New `assets/images/logo.jpg`; header text block: **GIÓNG Food & Beverage** / tagline / SINCE 2022. New favicon SVG (gold G on black). |
 | 2 | Hotline 1: 0937.094.333, Hotline 2: 0966.462.110 | Header shows two hotline blocks (like live site); topbar, floaters, product-page CTA buttons, `tel:` hrefs all updated. |
 | 3 | Menu: QUÀ TẶNG TẾT – BIA NHẬP KHẨU – RƯỢU MẠNH – RƯỢU VANG – SẢN PHẨM KHÁC – KHUYẾN MẠI – KIẾN THỨC – SỰ KIỆN (bỏ NHÀ HÀNG) | Rewrite `.nav__list` on both pages in that order; drop Bistro item. |
 | 4 | Banner: slogan → "KHỞI ĐẦU BẰNG TIẾNG GIÓNG – KIẾN TẠO NIỀM TIN", "Mua ngay 0937.094.333", badge "QUÀ TẶNG BIA NHẬP KHẨU – Rượu, bia nhập khẩu chính hãng giá tốt", ảnh hộp rượu tết | Replace 3-slide hero slider with one static banner (`assets/images/sections/hero-hop-ruou-tet.jpg`), badge left, slogan + CTA centre. Remove slider JS/CSS. |
@@ -67,7 +67,7 @@ Dependencies: 2, 3, 4 depend on 1 (asset filenames). 5 depends on 2–4. Phases 
 ## Success Criteria
 
 - [x] `grep -rn "MEGA DUNK\|0936 388 831\|0379 640 680\|0936388831\|0379640680\|Bistro\|SINCE 2010" index.html product.html assets/js README.md CLAUDE.md` returns nothing.
-- [x] Header on both pages: GIÓNG logo, brand text, tagline, SINCE 2002, two hotlines 0937.094.333 / 0966.462.110.
+- [x] Header on both pages: GIÓNG logo, brand text, tagline, SINCE 2022, two hotlines 0937.094.333 / 0966.462.110.
 - [x] Nav has exactly 8 items in docx order; no NHÀ HÀNG BISTRO.
 - [x] Hero: gift-box photo, slogan "KHỞI ĐẦU BẰNG TIẾNG GIÓNG – KIẾN TẠO NIỀM TIN", "Mua ngay" + 0937.094.333, badge "QUÀ TẶNG BIA NHẬP KHẨU".
 - [x] Category grid shows 6 tiles in docx order with the 6 supplied images.

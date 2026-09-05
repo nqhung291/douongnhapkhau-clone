@@ -35,7 +35,7 @@ Rebrand the shared chrome that appears on both pages: topbar, header (logo + tag
   <span class="logo__text">
     <strong>GIÓNG <em>Food &amp; Beverage</em></strong>
     <span class="logo__tagline">Khởi đầu bằng tiếng GIÓNG – Kiến tạo niềm tin</span>
-    <small>Since 2002</small>
+    <small>Since 2022</small>
   </span>
 </a>
 <form class="search">…unchanged…</form>
