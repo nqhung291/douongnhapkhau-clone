@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "Docs & verification"
-status: pending
+status: completed
 priority: P2
 effort: "30m"
 dependencies: [2, 3, 4]
@@ -43,10 +43,10 @@ Browser: `http://localhost:8000/` and `http://localhost:8000/product.html?p=bia-
 5. Commit everything from phases 1–5 as one commit: `feat: rebrand homepage to GIÓNG Food & Beverage` (CLAUDE.md is currently untracked; include it).
 
 ## Success Criteria
-- [ ] All grep checks empty; no MISSING/ORPHAN lines.
-- [ ] Both pages: 0 console errors, 0 404s, at 1280px and 375px.
-- [ ] README/CLAUDE.md contain no MEGA DUNK, PROMOS, NEWS, hero slider references.
-- [ ] Single commit on `main` with conventional message.
+- [x] All grep checks empty; no MISSING/ORPHAN lines.
+- [x] Both pages: 0 console errors, 0 404s, at 1280px and 375px.
+- [x] README/CLAUDE.md contain no MEGA DUNK, PROMOS, NEWS, hero slider references.
+- [x] Single commit on `main` with conventional message.
 
 ## Risk Assessment
 - **Fonts CDN blocked offline** produces console warnings, not errors; ignore.

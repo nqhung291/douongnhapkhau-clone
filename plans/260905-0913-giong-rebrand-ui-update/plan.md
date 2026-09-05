@@ -1,7 +1,7 @@
 ---
 title: "GIÓNG Food & Beverage rebrand – homepage UI update"
 description: "Apply every change request in 'CẬP NHẬT GIAO DIỆN WEBSITE GIÓNG.docx': new logo/tagline/hotlines, new menu, new hero banner, new category tiles, drop promo + news sections, three-office footer."
-status: in-progress
+status: completed
 priority: P1
 effort: "4h"
 tags: [rebrand, static-site, ui]
@@ -60,7 +60,7 @@ The site rebrands from MEGA DUNK to **GIÓNG Food & Beverage** and the homepage 
 | 2 | [Phase 2: Site chrome – header, nav, footer](./phase-02-site-chrome-header-nav-footer.md) | Completed |
 | 3 | [Phase 3: Hero banner](./phase-03-hero-banner.md) | Completed |
 | 4 | [Phase 4: Homepage sections & catalog data](./phase-04-homepage-sections-catalog.md) | Completed |
-| 5 | [Phase 5: Docs & verification](./phase-05-docs-verification.md) | In progress |
+| 5 | [Phase 5: Docs & verification](./phase-05-docs-verification.md) | Completed |
 
 Dependencies: 2, 3, 4 depend on 1 (asset filenames). 5 depends on 2–4. Phases 2–4 all touch `style.css` and `index.html`, so run them sequentially, not in parallel.
 
