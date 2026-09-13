@@ -2,9 +2,12 @@
    Requires data.js + shared.js. */
 
 /* ---------- Spec extraction ----------
-   The catalog stores structured names ("Bia X 8% Bỉ – thùng 24 lon 500ml"),
-   so specs are parsed from the name instead of duplicating fields. */
+   Catalog entries carry the supplier spec table in `specs`. Entries added by
+   hand without one fall back to parsing the structured name
+   ("Bia X 8% Bỉ – thùng 24 lon 500ml"). */
 function productSpecs(p) {
+  if (p.specs && p.specs.length) return [...p.specs, ["Danh mục", p.cat]];
+
   const specs = [];
 
   let country = null;
@@ -37,6 +40,7 @@ function productDescription(p, specs) {
   const base = p.name.split(/[–-]\s*(?:chai|lon|thùng|hộp)/i)[0].trim();
   const get = (k) => (specs.find((s) => s[0] === k) || [])[1];
   const parts = [];
+  if (p.desc) parts.push(/[.!?]$/.test(p.desc) ? p.desc : p.desc + ".");
   parts.push(`${base} là sản phẩm thuộc danh mục ${p.cat.toLowerCase()} do GIÓNG Food & Beverage phân phối.`);
   if (get("Xuất xứ")) parts.push(`Sản phẩm được nhập khẩu chính hãng từ ${get("Xuất xứ")}.`);
   if (get("Nồng độ cồn") && get("Dung tích")) {
@@ -99,8 +103,12 @@ function productDescription(p, specs) {
     </div>`)
   );
 
-  /* Related: same group, excluding the current product. */
-  const related = PRODUCTS[group].filter((x) => x !== p).slice(0, 10);
+  /* Related: same category first, topped up from the rest of the catalog. */
+  const pool = PRODUCTS[group].filter((x) => x !== p);
+  const related = [
+    ...pool.filter((x) => x.cat === p.cat),
+    ...pool.filter((x) => x.cat !== p.cat),
+  ].slice(0, 10);
   if (related.length) {
     buildCarousel(document.getElementById("related-carousel"), related);
   } else {

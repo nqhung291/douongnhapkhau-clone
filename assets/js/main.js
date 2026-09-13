@@ -22,10 +22,24 @@ document.getElementById("cat-grid").append(
   )
 );
 
-/* ---------- Product carousels ---------- */
-document.querySelectorAll(".carousel[data-products]").forEach((box) => {
-  buildCarousel(box, PRODUCTS[box.dataset.products] || []);
-});
+/* ---------- Product grid, revealed a page at a time ---------- */
+const PAGE_SIZE = 20;
+const catalog = PRODUCTS.featured;
+const grid = document.getElementById("product-grid");
+const moreBtn = document.getElementById("load-more");
+const counter = document.getElementById("product-count");
+let shown = 0;
+
+function showMore() {
+  const next = catalog.slice(shown, shown + PAGE_SIZE);
+  grid.append(...next.map(productCard));
+  shown += next.length;
+  counter.textContent = `${shown}/${catalog.length} sản phẩm`;
+  if (shown >= catalog.length) moreBtn.hidden = true;
+}
+
+moreBtn.addEventListener("click", showMore);
+showMore();
 
 /* ---------- Knowledge articles ---------- */
 document.getElementById("articles").append(

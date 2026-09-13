@@ -66,36 +66,36 @@
   <div class="container">
     <ul class="nav__list">
       <li class="nav__item nav__item--hot">
-        <a href="#qua-tet">QUÀ TẶNG TẾT</a>
+        <a href="#san-pham">QUÀ TẶNG TẾT</a>
         <ul class="nav__sub">
-          <li><a href="#qua-tet">Hộp quà bia nhập khẩu</a></li>
-          <li><a href="#qua-tet">Hộp quà rượu vang</a></li>
-          <li><a href="#qua-tet">Hộp quà tổng hợp</a></li>
+          <li><a href="#san-pham">Hộp quà bia nhập khẩu</a></li>
+          <li><a href="#san-pham">Hộp quà rượu vang</a></li>
+          <li><a href="#san-pham">Hộp quà tổng hợp</a></li>
         </ul>
       </li>
       <li class="nav__item">
-        <a href="#bia-bi">BIA NHẬP KHẨU</a>
+        <a href="#san-pham">BIA NHẬP KHẨU</a>
         <ul class="nav__sub">
-          <li><a href="#bia-duc">Bia Đức</a></li>
-          <li><a href="#bia-bi">Bia Bỉ</a></li>
-          <li><a href="#bia-bi">Bia Hà Lan</a></li>
-          <li><a href="#bia-bi">Bia Tiệp</a></li>
-          <li><a href="#bia-bi">Bia Pháp</a></li>
-          <li><a href="#bia-bi">Bia Mỹ</a></li>
-          <li><a href="#bia-bi">Bia Nga</a></li>
+          <li><a href="#san-pham">Bia Đức</a></li>
+          <li><a href="#san-pham">Bia Bỉ</a></li>
+          <li><a href="#san-pham">Bia Hà Lan</a></li>
+          <li><a href="#san-pham">Bia Tiệp</a></li>
+          <li><a href="#san-pham">Bia Pháp</a></li>
+          <li><a href="#san-pham">Bia Mỹ</a></li>
+          <li><a href="#san-pham">Bia Nga</a></li>
         </ul>
       </li>
       <li class="nav__item"><a href="#danh-muc">RƯỢU MẠNH</a></li>
       <li class="nav__item">
-        <a href="#vang-noi-bat">RƯỢU VANG</a>
+        <a href="#san-pham">RƯỢU VANG</a>
         <ul class="nav__sub">
-          <li><a href="#vang-noi-bat">Vang Pháp</a></li>
-          <li><a href="#vang-noi-bat">Vang Ý</a></li>
-          <li><a href="#vang-noi-bat">Vang Chile</a></li>
-          <li><a href="#vang-noi-bat">Vang Mỹ</a></li>
-          <li><a href="#vang-noi-bat">Vang Úc</a></li>
-          <li><a href="#vang-noi-bat">Vang Tây Ban Nha</a></li>
-          <li><a href="#vang-noi-bat">Vang nước khác</a></li>
+          <li><a href="#san-pham">Vang Pháp</a></li>
+          <li><a href="#san-pham">Vang Ý</a></li>
+          <li><a href="#san-pham">Vang Chile</a></li>
+          <li><a href="#san-pham">Vang Mỹ</a></li>
+          <li><a href="#san-pham">Vang Úc</a></li>
+          <li><a href="#san-pham">Vang Tây Ban Nha</a></li>
+          <li><a href="#san-pham">Vang nước khác</a></li>
         </ul>
       </li>
       <li class="nav__item">
@@ -148,52 +148,22 @@
     </div>
   </section>
 
-  <!-- ============ FEATURED PRODUCTS ============ -->
-  <section class="section section--tinted" id="qua-tet">
+  <!-- ============ ALL PRODUCTS ============ -->
+  <section class="section section--tinted" id="san-pham">
     <div class="container">
       <div class="section__head">
         <h2 class="section__title">SẢN PHẨM NỔI BẬT</h2>
-        <a class="section__more" href="#danh-muc">Xem tất cả ›</a>
+        <span class="section__count" id="product-count"></span>
       </div>
-      <div class="carousel" data-products="featured"></div>
-    </div>
-  </section>
-
-  <!-- ============ BELGIAN BEER ============ -->
-  <section class="section" id="bia-bi">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">BIA BỈ</h2>
-        <a class="section__more" href="#danh-muc">Xem tất cả ›</a>
+      <div class="product-grid" id="product-grid"></div>
+      <div class="load-more">
+        <button class="btn btn--outline" id="load-more" type="button">Xem thêm</button>
       </div>
-      <div class="carousel" data-products="biaBi"></div>
-    </div>
-  </section>
-
-  <!-- ============ GERMAN BEER ============ -->
-  <section class="section section--tinted" id="bia-duc">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">BIA ĐỨC</h2>
-        <a class="section__more" href="#danh-muc">Xem tất cả ›</a>
-      </div>
-      <div class="carousel" data-products="biaDuc"></div>
-    </div>
-  </section>
-
-  <!-- ============ WINE ============ -->
-  <section class="section" id="vang-noi-bat">
-    <div class="container">
-      <div class="section__head">
-        <h2 class="section__title">VANG NỔI BẬT</h2>
-        <a class="section__more" href="#danh-muc">Xem tất cả ›</a>
-      </div>
-      <div class="carousel" data-products="vang"></div>
     </div>
   </section>
 
   <!-- ============ KNOWLEDGE ============ -->
-  <section class="section section--tinted" id="kien-thuc">
+  <section class="section" id="kien-thuc">
     <div class="container">
       <h2 class="section__title">KIẾN THỨC SẢN PHẨM</h2>
       <div class="articles" id="articles"></div>
