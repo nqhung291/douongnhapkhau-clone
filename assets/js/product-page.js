@@ -96,7 +96,6 @@ function productDescription(p, specs) {
         </div>
         <div class="detail__actions">
           <a class="btn btn--red" href="tel:0937094333">☎ 0937.094.333</a>
-          <a class="btn btn--outline" href="tel:0966462110">☎ 0966.462.110</a>
         </div>
         <p class="detail__desc">${productDescription(p, specs)}</p>
       </div>
