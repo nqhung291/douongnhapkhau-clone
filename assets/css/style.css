@@ -548,6 +548,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
   animation: floater-pulse 2s infinite;
 }
 .floater--call { background: var(--red); }
+.floater--zalo { background: #0068ff; animation-delay: .5s; }
 .floater--chat { background: var(--blue); animation-delay: 1s; }
 
 @keyframes floater-pulse {
