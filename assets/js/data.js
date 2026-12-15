@@ -8,12 +8,12 @@
  *   product-page.js falls back to parsing the name when specs are absent.
  */
 const CATEGORIES = [
-  { name: "Quà tặng Tết", icon: "gift", img: "assets/images/sections/cat-qua-tang-tet.jpg", note: "Hộp quà bia, rượu, tổng hợp" },
-  { name: "Bia nhập khẩu", icon: "beer", img: "assets/images/sections/cat-bia-nhap-khau.jpg", note: "Bỉ, Đức, Hà Lan, Tiệp…" },
-  { name: "Rượu mạnh", icon: "spirit", img: "assets/images/sections/cat-ruou-manh.jpg", note: "Whisky, Cognac…" },
-  { name: "Rượu vang", icon: "wine", img: "assets/images/sections/cat-ruou-vang.jpg", note: "Pháp, Ý, Chile, Mỹ, Úc…" },
-  { name: "Bia hoa quả", icon: "beer", img: "assets/images/sections/cat-bia-hoa-qua.jpg", note: "Bia vị trái cây nhập khẩu" },
-  { name: "Sản phẩm khác", icon: "juice", img: "assets/images/sections/cat-san-pham-khac.jpg", note: "Trà, nước ép, phụ kiện" },
+  { name: "Quà tặng Tết", icon: "gift", img: "assets/images/sections/cat-qua-tang-tet.jpg?v=2", note: "Hộp quà bia, rượu, tổng hợp" },
+  { name: "Bia nhập khẩu", icon: "beer", img: "assets/images/sections/cat-bia-nhap-khau.jpg?v=2", note: "Bỉ, Đức, Hà Lan, Tiệp…" },
+  { name: "Rượu mạnh", icon: "spirit", img: "assets/images/sections/cat-ruou-manh.jpg?v=2", note: "Whisky, Cognac…" },
+  { name: "Rượu vang", icon: "wine", img: "assets/images/sections/cat-ruou-vang.jpg?v=2", note: "Pháp, Ý, Chile, Mỹ, Úc…" },
+  { name: "Bia hoa quả", icon: "beer", img: "assets/images/sections/cat-bia-hoa-qua.jpg?v=2", note: "Bia vị trái cây nhập khẩu" },
+  { name: "Sản phẩm khác", icon: "juice", img: "assets/images/sections/cat-san-pham-khac.jpg?v=2", note: "Trà, nước ép, phụ kiện" },
 ];
 
 const PRODUCTS = {
