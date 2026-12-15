@@ -86,7 +86,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 }
 
 .logo { display: flex; align-items: center; gap: 12px; }
-.logo__mark { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; flex: none; }
+.logo__mark { width: 72px; height: 72px; object-fit: contain; background: var(--navy); border-radius: 6px; flex: none; }
 .logo__text strong {
   display: block;
   font-size: 22px;
